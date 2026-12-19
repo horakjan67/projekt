@@ -1,39 +1,49 @@
+
 #include <stdbool.h>
 #include <stm8s.h>
 #include "main.h"
 #include "milis.h"
-//#include "delay.h"
-//#include "uart1.h"
-//#include <stdio.h>
-
 
 void init(void)
 {
-    CLK_HSIPrescalerConfig(CLK_PRESCALER_HSIDIV1);      // taktovani MCU na 16MHz
+    CLK_HSIPrescalerConfig(CLK_PRESCALER_HSIDIV1);
     init_milis();
-    //init_uart1();
 
     GPIOINIT(LED, GPIO_MODE_OUT_PP_LOW_SLOW);
-
+    GPIOINIT(BTN, GPIO_MODE_IN_PU_NO_IT);
 }
-
 
 int main(void)
 {
-  
-    uint32_t time = 0;
+    bool stav;
+    bool stabilni_stav;
+    uint32_t time;
 
     init();
 
+    stav = PUSH(BTN);
+    stabilni_stav = stav;
+    time = milis();
+
     while (1) {
-        if (milis() - time > 333 ) {
-            REVERSE(LED); 
-            time = milis();
-            //printf("%ld\n", time);
+
+        stav = PUSH(BTN);
+
+        if (stav != stabilni_stav) {
+            if (milis() - time >= 20) {
+                stabilni_stav = stav;
+
+                // Prepnuti LED pri uvolneni tlacitka
+                if (stabilni_stav == false) {
+                    REVERSE(LED);
+                }
+            }
         }
-        //delay_ms(333);
+        else {
+            time = milis();
+        }
     }
 }
 
-/*-------------------------------  Assert -----------------------------------*/
+/*------------------------------- Assert -----------------------------------*/
 #include "__assert__.h"
