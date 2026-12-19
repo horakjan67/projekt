@@ -1,33 +1,26 @@
-# Projekt
+# TLACITKO S REAKCI NA SESTUPNOU HRANU
 
-## Účel/Zadání/Funkce
+## zadani
 
-* parní mlátička s elektronickým vstřikováním
-    * pára
-    * píst
-    * mikroprocesor
-
-
+* kdzy drzim tlacitko LED nereaguje. Kdyz ho pustim LED se vypne/zapne.
+    (reakce na sestupnou hranu)
 ## Schéma zapojení
 
 ![schéma zapojení](./docs/schema.png)
+LED je na PC5
+TLACITKO je na PE4
 
 ## Popis funkce
 
-1. ono se to
-2. samo se to
+1. kaydzch 10ms program zkontroluje tlacitko
+2. kdyz se tlacitko pusti, prepne LED
 
-## ToDo
 
-* ještě chybí tamto
 
 ## Zhodnocení
 
-Na tomto projektu jsem se naučíl jedno a druhé a došlo mi jak funguje třetí.
-Zlepšil jsem se v tamtom.
+Naucil jsem se pouzivat funkci sestupne hrany.
 
-Svou práci bych ohodnotil chvalitebně, protože jsem nepracoval úplně samostatně,
-ale vše jsem implementoval a prozkoumal.
+Nahrat projekt na GitHub a propjit ho bylo ponekud slozite.
 
-Svou práci bych ohodnotil výborně. Nepracoval jsem sice samostatně,
-ale nakonec jsem hotový projekt smazal a vytvořil ho celý znovu sám.
+Znamku bych si dal mezi 1 a 2. Sice jsem nekde potreboval pomoct, ale nakonec jsem to rychle pochopil.
